@@ -262,6 +262,13 @@ components keep their own licenses; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOT
 
 ## Acknowledgements
 
-Built on [yt-dlp](https://github.com/yt-dlp/yt-dlp), [mutagen](https://github.com/quodlibet/mutagen),
-[ffmpeg](https://ffmpeg.org) (through [imageio-ffmpeg](https://github.com/imageio/imageio-ffmpeg)), and
-[lrclib.net](https://lrclib.net) for lyrics.
+- [yt-dlp](https://github.com/yt-dlp/yt-dlp) for downloading.
+- [mutagen](https://github.com/quodlibet/mutagen) for tagging.
+- [FFmpeg](https://ffmpeg.org), through [imageio-ffmpeg](https://github.com/imageio/imageio-ffmpeg), for audio and video.
+- [lrclib.net](https://lrclib.net) for lyrics.
+- [Bricolage Grotesque](https://github.com/ateliertriay/bricolage), Copyright 2022 The Bricolage Grotesque Project Authors,
+  under the [SIL Open Font License 1.1](platypod/web/fonts/OFL.txt).
+- Perry the Platypus is a character from Disney's *Phineas and Ferb*. All rights belong to Disney; the images here are
+  unofficial, AI-modified fan art.
+
+Licenses of all third-party components are listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
