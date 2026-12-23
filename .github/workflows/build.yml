@@ -1,0 +1,20 @@
+name: build-apps
+on: workflow_dispatch   # manual only: the builds contain GPL ffmpeg, see THIRD_PARTY_NOTICES.md
+jobs:
+  build:
+    strategy:
+      matrix:
+        os: [macos-latest, windows-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y libgirepository1.0-dev libcairo2-dev gir1.2-webkit2-4.1 pkg-config
+      - run: pip install -r requirements.txt pywebview pyinstaller
+      - run: python build_app.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: platypod-${{ matrix.os }}
+          path: dist/*

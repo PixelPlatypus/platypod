@@ -1,0 +1,726 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Platypod</title>
+<script>try{var t=localStorage.platypodTheme;if(t&&t!=='auto')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAABAGlDQ1BpY2MAABiVY2BgPMEABCwGDAy5eSVFQe5OChGRUQrsDxgYgRAMEpOLCxhwA6Cqb9cgai/r4lGHC3CmpBYnA+kPQKxSBLQcaKQIkC2SDmFrgNhJELYNiF1eUlACZAeA2EUhQc5AdgqQrZGOxE5CYicXFIHU9wDZNrk5pckIdzPwpOaFBgNpDiCWYShmCGJwZ3AC+R+iJH8RA4PFVwYG5gkIsaSZDAzbWxkYJG4hxFQWMDDwtzAwbDuPEEOESUFiUSJYiAWImdLSGBg+LWdg4I1kYBC+wMDAFQ0LCBxuUwC7zZ0hHwjTGXIYUoEingx5DMkMekCWEYMBgyGDGQCm1j8/yRb+6wAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAABmJLR0QA/wD/AP+gvaeTAAAAB3RJTUUH6gwQBzYMawfjAQAAAT16VFh0UmF3IHByb2ZpbGUgdHlwZSBpY2MAACiRnVPZrcQgDPynii3B+CTlJCRIr/8GnrmibJT92B2JIDlmxh5M+Ms5vCpYNEBFzAkmmNqmux7GhoJsjAiSZJEVAexoJ8Y6ETQqGRn8iEZWXDVcmXfC/VfG8GX+oqxipL1/KCOMHNyF1n0vNPKomNWucUxn/C2f8owHM7cUrBNEgfnDBdiN7spRhwAmF3iMB/10wC/AcAqkoUzZfc0ms7UTcXqUVfQQkZkwW3EC85j4vXvhwHiOwQVaVmxElErviRZ4TMRlqftmSXqB+3rPC93z7h2U1FrZNJcnwjovcBsXA42GGq/XP/wBVEc7iGuf1F1aRZHGmK2y3Tzyyf5g3thv3s0Kq3fVMy1jmVekHlTpSezK6o+pEuPRY+SfykNOThr+AYhevmcDKBYKAAAAJXRFWHRkYXRlOmNyZWF0ZQAyMDI2LTEyLTE2VDA3OjU0OjEwKzAwOjAwcuypnAAAACV0RVh0ZGF0ZTptb2RpZnkAMjAyNi0xMi0xNlQwNzo1NDoxMCswMDowMAOxESAAAAAodEVYdGRhdGU6dGltZXN0YW1wADIwMjYtMTItMTZUMDc6NTQ6MTErMDA6MDDy0ztLAAAAHnRFWHRpY2M6Y29weXJpZ2h0AEdvb2dsZSBJbmMuIDIwMTasCzM4AAAAFHRFWHRpY2M6ZGVzY3JpcHRpb24Ac1JHQrqQcwcAABXsSURBVGjenZp7dJTnfec/z/O+M/POXXPRSEJXkACBBdhcbMA2BIuLTerdtbPrP7rZtrG7Ti9Jt+1pTjf2JpuzWdfdnj1Nz8btadw2p92mTtPEbmzHBBsIBmPAxmBuQkgCZEnohjQjzYw0t3fe59k/ZiTAIa677x8cdN553+d3/f4u31fwr7i01mitF/8WQqC1DiDoFIjNwCZgFdAIRLTWnurvisAMMAr0Aqe0Vie15rKUcq7yXgUIhBBIKT+1TOLT/lAptSh0LpfH67VWCCH2AnuVUmszmUx8amrKSCaTZLMZCoU8juMgAMM0sSyLUChMPBYnXlvrBIPBaSHEeWCf1npfcnqwP167lAX7fFol/kUFFiwDeuHnXcCTwOPJZLK1v7+fkZEhlFOiJhwgGq0hHA7h83pxmSYasG2bfC7PbCZDKjVLOjOP6bJobW1j+fIV1NTUDAGvoPkugou3CSg+WcRPvHvT6qC1jgshnwa+ODY21nLmzAdkMimWtjTS3r6UWKQGw+26qestoXbzpMpNu2STnE4xcHWQkevj1EQSbNiwkbq6umHgO1rrF4UQ01prhBCfqMQvvHO78GwRQjyXzWZ3vPvuMZLJce5et5oVHe243B5Q6ucFRt/2P1EVXgNCyMrJQlAqFOnrv8L5i5dJ1DWxdev9+P3+w8CzwImFnPtFIXVHBRytQIN2lDRM45eB5/v7+ppOnjxG58ql3LOuC5fHA4668xurh+o73LILedIjPUSX3Y0wXAg0GAalfIHTH55n4OoI9z+wnfb29uvAV8vl8kuGYahfpMTPKaC1RqOxlTLc0viS1uqbx44dC44MX2VX94PUJmqrFv/Yg1JSLBZxHAefzwu3INbiIUJQnJtl+Ef/Hf+K+6m/73GkYVTfJcCQjI9NcOjwu7QvX8WWzVuywNeU47wgpHTupMRtCiilKgZUSgrD+LLjOH904MBbPruUZffO7Xg8HlALkutb3iA59f4H7P/h36NKedZs2cFDjzxCTU0NuqqsqOaAnZ/j2v6/BK1o2PI4ocbli+/UaISUFPIFfvrWzwiFEjzU3Z0TQjxTcsrfdsmf98SiAlortKq8APi81vov3nxzfxCdZ3f3dqSQi0/crAUaIQ2OHj7CP3zrf+ArjOMxJbj8RDq38u//85do7+hAK2fxuPzMOKPHX8HXso5wQxuB2uYK0lVBTlT+wSk7/PTAYby+CN3dO7PAbwHf+3hiy5sKAFIAegvw/LFj7wTtUvY24Yt2iYnJG1VA0QjDoOfiJb7/wvMES+N4XAYIgXRy5PqP8tK3vklvzyWENBBCkE+NM7P/OdwzvcSWduGPN1Zh+jZTorXGMA0e2bWDTHqKkydPBIHngS0fRyS5EDpVkIiDeK6vr69pdOQae3Zur7pLg4DBawOcef8QmWwWIQzSs2le+s7/wZ0dwTSNxcByNNh2CXmjh3/+zp8wePUaSFnxbqSNwLpHcftDFUtKiTCMCjLdmvi6UgAf2bWDKwOXuHbtWhPwnNY6rrXGcSpeNW6tsEKI381kM08dOvgme3ZuIxgK3pasUhooTJY0NmEYJq/96Ef0HPxHgm5xm0WkEJQcmM4WmZiY4nTfde7dfB/hWIJA+2b8SzoR0qBYKHF9aJh9r79B38BVVq/urDpDVPIBjel2URuL8vaRd1i+YuVSt9udFkK8o5Ti61//OuYt6NMlhPjiiePHWbVyKfFEHF1tBRZ0iEajRONx0NDb28fR114i7FIIZOVAAXlbMzhd4PJknonZImVh0JY8RcOLf8t/+Z3fpJDPMzZ6ncHLPXx06SyXzp+nt3+YL/zeVxCGUYFmIaoRVSlCDUsaaF/axIkTx+nu3vlFrfVrUsqLQEWBUg48fvHk2PhYSyo1Sff2vaCcShFDI7QAIbBtm3Nnz3Hi8EFOHTtKTXEEwyVAaBwFg1MlPhieY2y2iO0sNGcOqelp3t73KmL6Kio3g52eZC49y2gqT3quxF33bObRx/4NaE1ZOdyYz1F2NI5WhD0eoj4vGzes44cv/4SpqamW2traJ+ez2d/3BQIIVYGwFULw1k/eeL11WWuC1atWglJooVmwRb5Q5MVvv8C5gz/Ep+eQWuLzCISAdF7x3kfzXBqfp2A7gEAKiAVcdNR6aY9b1IddWIamVNaMpR2Scw6GVvgSjfzh//oz1m9aD0pzbmyCZ0+cpigEtu3wa8vb+LX1a0AKzp29wMTUHHv2PDyktd4N9JvVpN6bSqVas+kUy9vvqxSqBTdqwDDo7bnMkVe+T2uwiOWpFB8tBEOpEkcHMoyli6Ar8V8bdLGmMcDKhEXYI9Baky0pBvIGyWSOGrfAZ2hkMMFTX3mW9RvXV0JHSq5Mp/il5iVsalrCz658RMLnrQCMo1i5ooMLPfvIZDKtoVBoL9Bvaq0DQoi9/f39tLUsweXxoMsOp0dGaawJ0xAKApCeTaPtEo6qaOxo6BnL886VNHNFB7Qm5HVxT7OfNQ1e/C5BrqwZzLkY9cSZ9MXJhv0YDONJXSNQ18JTX3mGnbt2glI4SjEyM0t/cobHV6+gLujniFOmNVwBEo3G8lk0LanjypUB1q/fsNe27b82hRCdSuu1w8Mfsf2B9aAUQgpOjN/g+Kmz/Obda9i2vI1A0A+mi1K5iEcZfDCc471rWQplB5chaK/1sbElgNdyM6otJokyXdtArq4ZnWhA+ryE5jK4P3SYmhjhM9v30rVuHQtleiCZ4rePnKTR8jBvl/mVt47g04IvhIOLMI7WLO9Yynsf9HDP+g1rNXSawOZMOh1XTolYNILWlWq8vjbO9EyWD0fGuaexjkRdHR5/iFzuBpduzPPeYIaSo3Cbko7aANH6GBcDS5ht7KAUr4NIDUY4gOG3EB43Ndk5nm5awZXJUc72eUjEarly9Tp+r0UwGCQRCPCFzg46o2GawkF2NTbQFYtS47Vuq/y1tTEKhXnm57Jxy/JuNoFNU1NTRk04gOlyV8q+1jSGg1gug+6OFlxSEovHiDY08d6xQS5M5hACloQ8BIN+8q0ruRKrR0fjmI1LMDwSGQ1AJIyQEiefZ6Oj+dVfepR/mp1Bl/Js29GNkoLZ2TTBUIio1+Lza1dVoVPx5Y3rFq2+OEppcLs9BPw+ksmU0dzcvMkEViWT00SjNYvlvFCy+auLfZxOzvCFYADL7QKvRf2Ku+j/8Zu0RSyawm6KwSgTXVsp+sKYErqaGmnKzzN84iST6Vlcex8luawVLSXFchkpJb/69G/gPPU0hiE5dPAA3rY6kBLlOJTn53FKBaTLg9vnr8C3YfDR1UFCoSCxeAyEIBoNk0wmaWlpWWUCjZlMhrbmGOgKbJa1QivFntYmanwWCEFvTy/Xr1xmU0uIqNfF9UADo3dvR9fVYzoltsUiPPe5x3jv6Du8+t4RzPkZHmtt4y+z8yhLs7Z8kuFTMcIrd1GwHY588D4Tg0N4zTLe3DD29EXIDSHLWcrCwtvxGInOB5icmGCo7x0sfwxrw2fwB/yEQ0GSs2mARhOIFIsFvF6r6i5NwO3mGw9swpASwxAcOnCIv/7ff0xuYpCoz8VgsJmpTd2QqMWMh6nJzfHb27bR0tiM2Ho/1y5doL6xid3dO3n51ddoyg3wVOMl8uPjfO/Uu/zYXIGSgodT5wmOnEImx4i5cxiijDQdMmlFdqILOh/A7XYjTS+m24tRnR18Pi+jE2m01hETtEc5DqZrsatAAy6z0mAdPHCIP//ms8i5aTymwUjBZGrzFkRtHFc8jA76CBVytNbXA9Dc2soffvN5AM729DDl2Gw3klguhdeV4XNtg5QmbZo8OXauvU7Ek0NSRpUVxYIiPWdRjHbTuO6zgCYSjbK860H8Ph+W5QE0pmlSLtsAHlMv9rG3t6lCSvr6+vmbP/1j5FwSwzBwlMYvbGQmhZJtaLPSQSYNyZmBfj5bX8/U9DTHL/VwdmKc9yZvkLMMVuopDEPiKEW4PMWvR2cIesugHYrzmvQsFEQComsI3dtNfcdGXB4Lp1RESIOG+kR14tIgBbd21KaAojQMb9m2ua1zQ7Pvn3/M3Og1fJ7KesSQgqhbERzuI9O0lI5SjsnGOjLhEH909kNODAxwvlikX9m43YKg3+ax4gU2hydQ1aHD43awhMN8VpGZKZMu1DId30Vk+Qbu3nQv0jChOiPcOPNTPNElRFfcB8pZNLJtlzFNF0KIognMWJblzecK1ZFIVbtTgcvtQRlu8qXSwvyFMEzCuSze1DTfevL3+En/Zb4zk2QsFuHv5+dZ5srwu+osXcYUcTNHfSCP5VYseLpUVKRnFUKA43ZzurCK9XfvYnZmttJ3Vdt7p1xifvg8+eFzBJtW47L81dBYXKwBzJjAaDAUXjKbyVR3KDcD6ld+/Uk671rNtYEBioUCPr+fhsZG4nX1vPBPrzGTyWCVSghVBsNDjSX5g8LbbDJG0AgCPgME2LagVFLkcgqlIBw2cLTk/86u431vJy3JaXRZUS6XcbldgKCQmYZAAkdDMTONyxdYnJ3TmQyhUAJg1AR647HYpoH+sSqMSrLZLGPjN1jZuZydj+yGR/ZUZk4pF2fX+wcG+cGBg7QtX4ahwQZcjk1c5rF8koINs2lFtdvFMCAYlHg9gok5F3+TWcsPwvcTcgwufjTCXU2NOEphKkXy7D7mew/hbr4Xq3ENVjhxc5mgNKmZNC1tq1FK9UrgVLy21kmn5yjbNsViif7eDxm7+i5jI9crXaKj0I4id2OEUnYGHMXOrfdyfngId1mzRZrocpkZT4g/L2/m7HwM020QrREkYpJETBAJS3KOyf7JBv7r3C7+oWY7BdOi4LU4OznFXHYeQ0q01tjJYUxdItK+nkTHWkyPt7oSg2KxyPx8gWgs6iilTpnAyXAoPG2Y7rpkaoZoJILLdAMGRnXOzc9MkO15i/m+Q/jveYLEhkdZ2tzIhuVL+bszZ+n0Wnhb6ykGgxwNd9FTaOKu2WFWqCkiIodCMKmD9BpLuOxrZM4dQGqN1JqC0ExZXgyXicvlAqB2+5Mop1yJe6Wq4yUgBTemprG8AQL+wHSpVDppaq0vCyHONze37Rq4MsgDD9bT0bmOYKyRuoYGitkZpg78KbKYxrPsQeamx4mXS0iPm70b1/Lyj/ZTcrtYPZvlottN0e0iaUU4YkU5qlRl8wYoISsbCzQShdAaLQSlsoNwuZmYGKdYLOKxPJhu62ZBgsWhCiG4cnWQtqXLAM4rpS5LIcQcsG/FihUMD49Tyhfw+bwsbW0GR2G43JSsBKGHfp/arb+MU8pRykyB0mxYvZJVfosbHoup+SJ3J9P4C0XQGgNV2dJIAfKm4Delqux/jJJNTb7Aq++f4aV9B7Dt0sKQfltdQkAhl2NsfIqO9g6AfZZlzVWzUu+LRqND4Uic/oGrUI1Fjcb0+PHEl1Eu5Ej3HMI9epxSNglAJBpl+7JmyOUYqo0yUihx940ZWrJzGLaNEizC5211UoOu3ovM5TAsL8X2Dl4eGueVg0dQzgLm37YS4dLlAWoTSwgGg0Na6326GobMZex+4JUNGzZy7sJl7GIRgUAISWF2EjX6PsWJXoThwlq+DW+8eRGVtq1ZRXAuizEzy3g0xIduF+Fkho1Ts6xMpYnmcph2uWoQcbsutk1zPs81nwcnHGLENPjHsST7Dr9bSVohbrF+nku9V9iwYSPAK5lMpl9rXVlsBUIuQH+3vr5+OFG3hNMfXgCjErOFqSHE3ARWrJnouoep/cxvoExv1YyKpc1LaBcOoaAf6bfI18e4kIhyXhgUMznaJmfYMDHN2lSaWC6HUApd3ZMGszk8UjLudUMohJ3OcCUa4W+vDfPW0RM3ORUpOXX6LE3Ny4jFYsNa6++Gw2GEEBjf+MY30FoghLgB+OrrG7qPvfsu9bVRAn4/rmAMb8d2Ag0rEFIyO5PizKnjROMJPG4PB46/z+lAiIl4BKe6CJBuF3bQy0zAx4THzZQWiPk8rfN5ErZNRhoUDUlbKkPB7+WG1yLg9qCHRpitCTFfU8PQR6MEsmmWt7UyOjbG2Qv97N79MKZp/okQ4uWF7ZwphEApVc0Z/aLf7995//3bdxw8fITP/btHsCwLI2xV+xO9mH9SSoaGRnh9cJSx+gTlsr0YGguYLU0DAl5KAS/XyyHG5nI0pNLcYzv0ej0Ey2UG3S6kEOQNgc/jYWpimmyrm966OH9xdYTJ9BvI+Rw7HnoYy7IOa61fXIhAl8tVCSEpZQUUhJzW8Gx7e/v1Ze2d7D/wdnUHqReTLxKJcu/WHfi8Xl4/cYqrNTVknfJtHMCdLmlKiAS43lzHBUezeiaD17HJm5Wzi2h84SD0X6F8I8W8bdNfE+IHH5yns3MNLS0t14FnhRDTtzKZi9tpVeW1BJwAvrply9ZsIBhn/1tv4zgKxM2dvMfy0Nt/hWPpeaYt182hu1SGZAah76hDJe9dJqm6KCNlRUcohOFUvF9yFN5YlP/Y3kzX5CTlgSH8Fy7xO3v2cF+F6PgqVcrpVqp3USpDSqCyhHIc5yXgaw91d+csb5jX33iLQj5f6YWAcqHIT06dYzgSIe84lV297WCfOoceuHYTw+/E82kwPC5m/F42dq0lIQ00lZViyedlbddK/uzzj7Ftapz/uWMHex/qzgFfK5fLLy1wA7cSHLfxNUJWSQMplVLOC1LIZ7p37srWNbTxymv7mZiYAJfJud4+jueLpNxGhatzFMVzPTiZLLqxAS3vHEYLTBJCkPFbvHHqA+xiEYRAayhbHs4OXOPUB+f4gyef4rO7dmeBZxzHeWGBJ/s4P2B+/BApJVorhDAcrfm2ECS3bNnyfF1dXdPBnx2lpSnBgb6rjMdjlBwHoTRqaIzV01NcDUdxXK6b8PcxPRbZZq1xgj76kjMI7UMIgSoWyA6N4DddPPiZXbS2tFZIPrv8kmH+YpLvjtzlAtkgBAr4HvDEsmXLDj/+uScolCQjYzdIXx9FFUvYyQzr5+d45j/9BwKGRBWdW3i0ajTpioW1prIqQSCkgeGxkMUSYnCIDcOj/Lf1G/nql75Ma0vrYbR+AvjeJwl/Rw/cVEJUeDMNQogTWusnfD7f07v3PPzFDRs3tbx57BivXrxAT/8Vnvi3u1ne3ooPTVJVUEsIo/osFTqq6hKtNapUQqfTFEaGuSsa4bc2bmL31i3URGM/R3R/kvCLefVJ1wKDc1Mp3SWEeBJ4fC6bbe25dInr14dIz6b4/skzXPP4UI0JlN+qJr1AKAejVMZdKlJjl2l1udnY2MiDXV10rVyJPxAcAl7RWn9XCHFxIQS11v/iNxOf+mOPBW8gBDfyeRLWzY89NHrt/Nx8PJVKGWOTk0ykZkjNZylUZ2mfx0PEH6A+GqGhto7aeMzx+v3TwOLHHrOzs/2RSIRPY/X/LwWASlETlQ5fVj1SKpUCQohOIcRmKeUmKcQqhGhE6wjgqT5aRDCjNaNKqV7HcU4ppU4qpS77fL65W7Fd68re59Ne/w8KL0lNYlRcMQAAAABJRU5ErkJggg==">
+<style>
+@font-face{font-family:"Bricolage Grotesque";src:url(/fonts/bricolage.woff2) format("woff2");font-weight:400 800;font-display:swap}
+:root{
+  --bg:#eaf7f5;--ink:#0b2e2b;--mute:#4a6865;--line:#bddcd8;--field:#fcfffe;
+  --btn:#007a70;--on-btn:#fff;--amber:#f5b539;--on-amber:#2b1d00;--ok:#1d6b43;--bad:#b3261e;--focus:#0a6cff;--water:#bfe9e4;
+  --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:48px;
+  --font:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme]){--bg:#06201e;--ink:#e6f6f4;--mute:#9cc2be;--line:#1d4743;--field:#0b2b29;--btn:#2fd0c0;--on-btn:#02201d;--ok:#6fdc9a;--bad:#ff8f87;--focus:#7db4ff;--water:#0d3a37;color-scheme:dark;}}
+[data-theme=dark]{--bg:#06201e;--ink:#e6f6f4;--mute:#9cc2be;--line:#1d4743;--field:#0b2b29;--btn:#2fd0c0;--on-btn:#02201d;--ok:#6fdc9a;--bad:#ff8f87;--focus:#7db4ff;--water:#0d3a37;color-scheme:dark;}
+[data-theme=fedora]{--bg:#f4eadc;--ink:#2d1a0c;--mute:#6a5543;--line:#dac5aa;--field:#fffaf2;--btn:#6b3f1d;--on-btn:#fff;--amber:#f5b539;--on-amber:#2b1d00;--ok:#1d6b43;--bad:#b3261e;--focus:#0a6cff;--water:#ecd9c0}
+[data-theme=midnight]{--bg:#0d1226;--ink:#e8ecff;--mute:#a3acd6;--line:#283362;--field:#141b36;--btn:#8fa8ff;--on-btn:#0b1130;--amber:#f5b539;--on-amber:#2b1d00;--ok:#6fdc9a;--bad:#ff8f87;--focus:#9ad1ff;--water:#182046;color-scheme:dark}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 var(--font)}
+main{max-width:720px;margin:0 auto;padding:var(--s6) var(--s4) var(--s7)}
+h1,h2{font-weight:700;letter-spacing:-.01em;margin:0}
+h1{font-size:clamp(2rem,6vw,2.75rem);line-height:1}
+h2{font-size:1.25rem;display:flex;gap:var(--s3);align-items:center;margin-bottom:calc(var(--s2) * -1)}
+h2 .n{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--amber);color:var(--on-amber);font-size:.875rem;font-weight:800}
+p{margin:0}
+.top{display:flex;align-items:center;gap:var(--s5);margin-bottom:var(--s6)}
+.top p{color:var(--mute);margin-top:var(--s2);max-width:36ch}
+.logo{width:96px;height:96px;flex:none}
+.themebtn{display:flex;align-items:center;gap:var(--s2);min-height:40px;padding:var(--s1) var(--s3) var(--s1) var(--s2);border:1.5px solid var(--line);border-radius:99px;background:var(--field);color:var(--ink);font-weight:600;font-size:.875rem}
+.topbtns{margin-left:auto;align-self:flex-start;display:flex;gap:var(--s2);flex:none}
+.top>div:not(.topbtns){min-width:0}
+.themewrap{position:relative}
+#tourBtn::after,#playerBtn::after{display:none}
+a.themebtn{text-decoration:none}
+#tourBtn,#playerBtn{padding:var(--s1) var(--s3)}
+.themebtn:hover{border-color:var(--btn)}
+.themebtn::after{content:"";width:7px;height:7px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:rotate(45deg);margin:-3px 2px 0 var(--s1)}
+.thememenu{position:absolute;right:0;top:calc(100% + var(--s2));z-index:10;min-width:200px;margin:0;padding:var(--s1);list-style:none;background:var(--field);border:1.5px solid var(--line);border-radius:10px;box-shadow:0 8px 24px #00000033}
+.thememenu button{display:flex;align-items:center;gap:var(--s3);width:100%;min-height:44px;padding:var(--s1) var(--s3);border:0;border-radius:6px;background:none;color:var(--ink);font-weight:600;text-align:left}
+.thememenu button:hover{background:var(--line)}
+.thememenu button[aria-checked=true]{background:var(--line)}
+.thememenu button[aria-checked=true]::after{content:"\2713";margin-left:auto;color:var(--btn)}
+.thememenu i{width:24px;height:24px;flex:none;border-radius:50%;border:2px solid var(--line);background:linear-gradient(135deg,var(--c1) 50%,var(--c2) 50%)}
+.themebtn i{width:24px;height:24px;border-radius:50%;border:2px solid var(--line);background:linear-gradient(135deg,var(--c1) 50%,var(--c2) 50%)}
+section{padding:var(--s6) 0;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:var(--s5)}
+.block{display:flex;flex-direction:column;gap:var(--s2)}
+.block>.grid{margin:0}
+.hint{color:var(--mute);font-size:.875rem}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+textarea,input[type=text],input[type=number],select{
+  width:100%;min-height:44px;padding:var(--s2) var(--s3);font:inherit;color:var(--ink);background:var(--field);border:1.5px solid var(--line);border-radius:6px}
+textarea{min-height:128px;padding:var(--s3);resize:vertical;line-height:1.5}
+select{appearance:none;-webkit-appearance:none;padding-right:40px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%237a9a9f' stroke-width='2'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}
+textarea::placeholder,input::placeholder{color:var(--mute);opacity:.8}
+:is(textarea,input,select,button,summary):focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:var(--s4)}
+.lbl,.field label{display:block;font-weight:600;font-size:.9375rem;line-height:1.3;margin:0}
+.field{display:flex;flex-direction:column;gap:var(--s2)}
+.pick{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:var(--s2)}
+.pick input{position:absolute;opacity:0;pointer-events:none}
+.pick label{position:relative;display:block;padding:var(--s3) var(--s4) var(--s3) 48px;border:1.5px solid var(--line);border-radius:6px;cursor:pointer;background:var(--field)}
+.pick label::before{content:"";position:absolute;left:var(--s4);top:var(--s4);width:18px;height:18px;border:2px solid var(--mute);border-radius:50%}
+.pick input:checked+label::before{border-color:var(--btn);background:radial-gradient(circle,var(--btn) 0 42%,transparent 46%)}
+.pick label b{display:block}
+.pick label span{color:var(--mute);font-size:.875rem}
+.pick input:checked+label{border-color:var(--btn);box-shadow:inset 0 0 0 1px var(--btn)}
+.pick input:focus-visible+label{outline:3px solid var(--focus);outline-offset:2px}
+.switch{display:flex;gap:var(--s3);align-items:flex-start}
+.switch label{line-height:1.3}
+.switch .hint{margin-top:var(--s1)}
+.switch input{appearance:none;-webkit-appearance:none;flex:none;width:44px;height:26px;border-radius:13px;background:var(--mute);position:relative;cursor:pointer;margin:0;min-height:0;padding:0;border:0;transition:background .15s}
+.switch input::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:var(--field);transition:transform .15s}
+.switch input:checked{background:var(--btn)}
+.switch input:checked::after{transform:translateX(18px)}
+.switch input:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.switch label{font-weight:600;cursor:pointer}
+.switch .hint{display:block;font-weight:400}
+details{border:1.5px solid var(--line);border-radius:6px}
+summary{cursor:pointer;display:flex;justify-content:space-between;align-items:center;list-style:none;min-height:48px;padding:0 var(--s4);font-weight:600;border-radius:6px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";width:8px;height:8px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:rotate(45deg);margin-top:-3px;transition:transform .15s}
+details[open]>summary::after{transform:rotate(-135deg);margin-top:3px}
+details[open]>summary{border-bottom:1px solid var(--line);border-radius:6px 6px 0 0}
+details .grid{padding:var(--s4);row-gap:var(--s4)}
+.hide{display:none!important}
+.pathrow{display:flex;gap:var(--s2)}
+.pathrow .btn{flex:none;padding:var(--s2) var(--s4);min-height:44px}
+.actions{display:flex;gap:var(--s3);flex-wrap:wrap}
+button{font:inherit;cursor:pointer}
+.btn{padding:var(--s3) var(--s5);border-radius:6px;border:1.5px solid var(--btn);background:transparent;color:var(--ink);font-weight:600;min-height:48px}
+.btn.primary{background:var(--btn);color:var(--on-btn);flex:2 1 220px;font-size:1.0625rem}
+.actions .btn:not(.primary){flex:1 1 120px}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.btn:not(:disabled):hover{filter:brightness(1.1)}
+.btn:not(:disabled):active{transform:translateY(1px)}
+/* the blister pack: every track is one pill; it pops open (teal and amber) when saved */
+.pack{border:1.5px solid var(--line);border-radius:6px;background:var(--water);padding:var(--s4);display:flex;flex-direction:column;gap:var(--s3)}
+.pack-head{display:flex;align-items:center;gap:var(--s3)}
+.pack-head img{width:32px;height:32px}
+.pack-num{font-weight:700;font-size:1.125rem;font-variant-numeric:tabular-nums}
+.pack-pct{margin-left:auto;font-weight:700;font-variant-numeric:tabular-nums}
+.cells{display:flex;flex-wrap:wrap;gap:6px}
+.cell{--i:0;flex:none;position:relative;width:16px;height:16px;border-radius:50%;background:var(--field);box-shadow:inset 0 2px 3px #0000003d}
+.cell.done{background:linear-gradient(115deg,var(--btn) 0 50%,var(--amber) 50% 100%);box-shadow:inset 0 -2px 2px #00000033;animation:pop .35s}
+.cell.skip{background:none;border:2px dashed var(--mute);box-shadow:none}
+.cell.fail{background:var(--bad);box-shadow:none}
+.cell.fail::before,.cell.fail::after{content:"";position:absolute;left:3px;right:3px;top:calc(50% - 1px);height:2px;background:#fff;transform:rotate(45deg)}
+.cell.fail::after{transform:rotate(-45deg)}
+.cell.now{background:var(--amber);box-shadow:none;animation:pulse 1s ease-in-out infinite}
+.cells.wave .cell{animation:wave 1.2s calc(var(--i) * 40ms) ease-in-out infinite}
+.cells.celebrate .cell.done{animation:ripple .7s min(calc(var(--i) * 8ms), 1.4s) both}
+.legend{display:flex;flex-wrap:wrap;gap:var(--s4);list-style:none;margin:0;padding:0;font-size:.8125rem;color:var(--mute)}
+.legend li{display:flex;align-items:center;gap:6px}
+.legend .cell{width:12px;height:12px;animation:none}
+@keyframes pop{0%{transform:scale(.4)}60%{transform:scale(1.35)}100%{transform:scale(1)}}
+@keyframes pulse{50%{transform:scale(.7);opacity:.7}}
+@keyframes wave{50%{transform:translateY(-4px);background:var(--amber)}}
+@keyframes ripple{0%,100%{transform:scale(1)}40%{transform:scale(1.5)}}
+/* paste helpers */
+.clip{display:flex;align-items:center;gap:var(--s3);padding:var(--s2) var(--s2) var(--s2) var(--s4);border:1.5px solid var(--amber);border-radius:6px;background:var(--field)}
+.clip span{flex:1;font-weight:600}
+.devs{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:var(--s2)}
+.dev{display:flex;flex-direction:column;align-items:flex-start;gap:var(--s1);text-align:left;padding:var(--s3) var(--s4);border:1.5px solid var(--line);border-radius:6px;background:var(--field);color:var(--ink);min-height:72px}
+.dev b{display:block}.dev span{color:var(--mute);font-size:.875rem}
+.dev:not(:disabled):hover{border-color:var(--btn)}
+.dev:disabled{opacity:.6;cursor:not-allowed}
+.sendmsg{font-weight:600}.sendmsg.bad{color:var(--bad)}
+.btn.small{min-height:36px;padding:var(--s1) var(--s4)}
+.iconbtn{width:36px;height:36px;border:0;background:none;color:var(--mute);border-radius:50%;font-size:1.25rem;line-height:1}
+.tools{display:flex;justify-content:space-between;align-items:flex-start;gap:var(--s3)}
+.tools .hint{flex:1;padding-top:var(--s1)}
+.tools div{display:flex;gap:var(--s1);flex:none}
+.linkbtn{border:0;background:none;color:var(--btn);font-weight:600;padding:var(--s1) var(--s2);text-decoration:underline;text-underline-offset:3px;min-height:32px}
+.chips{display:flex;flex-wrap:wrap;gap:var(--s2);list-style:none;margin:0;padding:0}
+.chips:empty{display:none}
+.chip{display:inline-flex;align-items:center;gap:var(--s1);padding:2px 2px 2px var(--s3);border:1.5px solid var(--line);border-radius:99px;background:var(--field);font-size:.875rem;font-weight:600}
+.chip button{width:28px;height:28px;border:0;border-radius:50%;background:none;color:var(--mute);font-size:1.125rem;line-height:1}
+.chip button:hover,.iconbtn:hover{background:var(--line);color:var(--ink)}
+/* format guide */
+.lblrow{display:flex;align-items:center;gap:var(--s2)}
+.info{position:relative;width:22px;height:22px;padding:0;border:1.5px solid var(--mute);border-radius:50%;background:none;color:var(--mute);font:700 .75rem/1 var(--font)}
+.info::after{content:"";position:absolute;inset:-10px}
+.info[aria-expanded=true]{background:var(--btn);border-color:var(--btn);color:var(--on-btn)}
+.guide{display:flex;flex-direction:column;gap:var(--s3);padding:var(--s4);border:1.5px solid var(--line);border-radius:6px;background:var(--field)}
+.guide dl{display:flex;flex-direction:column;gap:var(--s3);margin:0}
+.guide dt{font-weight:700}
+.guide dd{margin:0;color:var(--mute);font-size:.9375rem}
+.guide .cur dt::after{content:"selected";margin-left:var(--s2);padding:1px var(--s2);border-radius:99px;background:var(--amber);color:var(--on-amber);font-size:.75rem}
+#summary{font-weight:600;margin-top:var(--s1)}
+#summary.bad{color:var(--bad)}
+.filters{display:flex;gap:var(--s2);flex-wrap:wrap}
+.filters button{padding:var(--s1) var(--s3);border:1.5px solid var(--line);border-radius:99px;background:none;color:var(--ink);min-height:36px}
+.filters button[aria-pressed=true]{background:var(--btn);color:var(--on-btn);border-color:var(--btn)}
+#log{list-style:none;margin:0;padding:0;max-height:360px;overflow:auto;border:1.5px solid var(--line);border-radius:6px;background:var(--field)}
+#log li{display:grid;grid-template-columns:72px 1fr auto;gap:var(--s3);padding:var(--s2) var(--s3);border-bottom:1px solid var(--line);font-size:.9375rem;overflow-wrap:anywhere}
+#log li:last-child{border-bottom:0}
+#log .empty{grid-column:1/-1;color:var(--mute);padding:var(--s4) 0}
+.tag{font-weight:700;font-size:.8125rem}
+.tag.ok{color:var(--ok)}.tag.fail{color:var(--bad)}.tag.skip{color:var(--mute)}
+#log small{display:block;color:var(--mute)}
+footer{padding-top:var(--s2);color:var(--mute);font-size:.8125rem}
+/* small touches */
+.logo{transition:rotate .25s,scale .25s;animation:blink 7s infinite}
+.logo:hover{rotate:-6deg;scale:1.04}
+@keyframes blink{0%,94%,100%{transform:none}97%{transform:scaleY(.94) translateY(2px)}}
+body.dragging textarea{border-style:dashed;border-color:var(--btn);background:var(--water)}
+.show{border:0;background:none;color:var(--btn);font-weight:600;font-size:.8125rem;text-decoration:underline;text-underline-offset:3px;padding:0 var(--s1);align-self:start}
+.recent{border-style:dashed}
+.recent ul{list-style:none;margin:0;padding:var(--s1) var(--s2) var(--s2);display:flex;flex-direction:column}
+.recent button{border:0;background:none;color:var(--ink);text-align:left;padding:var(--s2);min-height:40px;border-radius:6px;width:100%}
+.recent button:hover{background:var(--line)}
+.recent small{display:block;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#preview{font-weight:600;color:var(--ink)}
+#preview:empty{display:none}
+.top .lib{margin-top:var(--s1);font-size:.8125rem}
+#tour{position:fixed;inset:0;z-index:50}
+.tour-hole{position:fixed;border-radius:10px;box-shadow:0 0 0 9999px #000a;outline:2px solid var(--amber);transition:top .25s,left .25s,width .25s,height .25s;pointer-events:none}
+.tour-pop{position:fixed;width:min(340px,calc(100vw - 24px));display:flex;flex-direction:column;gap:var(--s2);padding:var(--s4);background:var(--field);color:var(--ink);border:1.5px solid var(--line);border-radius:10px;box-shadow:0 12px 32px #0006}
+.tour-pop b{font-size:1.0625rem}.tour-pop p{color:var(--mute);font-size:.9375rem}
+.tour-nav{display:flex;align-items:center;gap:var(--s2);margin-top:var(--s2)}
+.tour-nav span{margin-right:auto;color:var(--mute);font-size:.8125rem}
+.tour-nav .btn{min-height:40px;padding:var(--s1) var(--s4);flex:none}
+.foot2{padding-top:var(--s2)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media (max-width:480px){.top{flex-wrap:wrap}.topbtns{margin-left:0;order:3}.logo{width:68px;height:68px}.btn{flex:1 1 100%}.btn.small{flex:none}.tools{flex-direction:column}}
+</style>
+</head>
+<body>
+<main>
+  <header class="top">
+    <a href="/" aria-label="Platypod home" style="display:block;border-radius:50%;line-height:0"><img class="logo" src="/logo-main.png" alt="Platypod logo" width="96" height="96"></a>
+    <div>
+      <h1>Platypod</h1>
+      <p>Your playlists, offline and beautifully tagged.</p>
+      <p class="hint lib" id="lib"></p>
+    </div>
+    <div class="topbtns"><a class="themebtn" href="/listen" id="playerBtn" aria-label="Open the player"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="3"/></svg><span>Player</span></a><button type="button" class="themebtn" id="tourBtn" aria-label="Take a quick tour"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M9.2 9.2a2.9 2.9 0 1 1 4.1 2.6c-.8.4-1.3 1-1.3 1.9"/><path d="M12 17.2h.01"/></svg><span>Tour</span></button><div class="themewrap"><button type="button" class="themebtn" id="themeBtn" aria-haspopup="true" aria-expanded="false" aria-label="Choose a theme"><i></i><span></span></button><ul class="thememenu hide" id="themeMenu" role="menu" aria-label="Theme"></ul></div></div>
+  </header>
+
+  <form id="form" novalidate>
+    <section aria-labelledby="h-links">
+      <h2 id="h-links"><span class="n">1</span>Paste your links</h2>
+      <div class="block">
+        <div class="clip hide" id="clip" role="status">
+          <span id="clipText"></span>
+          <button type="button" class="btn small primary" id="clipPaste">Paste</button>
+          <button type="button" class="iconbtn" id="clipX" aria-label="Dismiss">×</button>
+        </div>
+        <label class="sr" for="urls">Playlist, album or track links, one per line</label>
+        <textarea id="urls" spellcheck="false" autocomplete="off" aria-describedby="detect" placeholder="https://music.youtube.com/playlist?list=…&#10;https://open.spotify.com/playlist/…"></textarea>
+        <div class="tools">
+          <p class="hint" id="detect" role="status">One link per line. Works with YouTube, YouTube Music and Spotify.</p>
+          <div><button type="button" class="linkbtn" id="pasteBtn">Paste from clipboard</button><button type="button" class="linkbtn" id="clearBtn">Clear</button></div>
+        </div>
+        <ul class="chips" id="chips" aria-label="Links found"></ul>
+        <p class="hint" id="preview" role="status" aria-live="polite"></p>
+        <details class="recent hide" id="recent"><summary>Recent links</summary><ul id="recentList"></ul></details>
+      </div>
+    </section>
+
+    <section aria-labelledby="h-save">
+      <h2 id="h-save"><span class="n">2</span>Choose what to save</h2>
+
+      <div class="block" role="group" aria-labelledby="l-kind">
+        <p class="lbl" id="l-kind">Save as</p>
+        <div class="pick">
+          <input type="radio" name="kind" id="k-audio" value="audio" checked><label for="k-audio"><b>Music</b><span>Audio files with cover art, tags and lyrics</span></label>
+          <input type="radio" name="kind" id="k-video" value="video"><label for="k-video"><b>Video</b><span>With cover art and subtitles</span></label>
+        </div>
+      </div>
+
+      <div class="block">
+      <div class="grid" id="audioOpts">
+        <div class="field"><div class="lblrow"><label for="audio_fmt">Format</label><button type="button" class="info" aria-expanded="false" aria-controls="guide" aria-label="What do the formats mean?">i</button></div>
+          <select id="audio_fmt"><option value="m4a">M4A (best for iPhone)</option><option value="mp3">MP3</option><option value="flac">FLAC</option></select></div>
+      </div>
+      <div class="grid hide" id="videoOpts">
+        <div class="field"><div class="lblrow"><label for="video_fmt">Format</label><button type="button" class="info" aria-expanded="false" aria-controls="guide" aria-label="What do the formats mean?">i</button></div>
+          <select id="video_fmt"><option value="mp4">MP4 (plays everywhere)</option><option value="mkv">MKV</option><option value="webm">WebM</option></select></div>
+        <div class="field"><label for="quality">Highest quality</label>
+          <select id="quality"><option value="0">Best available</option><option value="2160">2160p (4K)</option><option value="1440">1440p</option><option value="1080">1080p</option><option value="720">720p</option><option value="480">480p</option><option value="360">360p</option></select></div>
+      </div>
+      <p class="hint" id="fmtHint"></p>
+      <div class="guide hide" id="guide" role="region" aria-label="Format guide"></div>
+      </div>
+
+      <div class="switch" id="lrcRow">
+        <input type="checkbox" id="lrc" checked aria-describedby="lrcHint">
+        <label for="lrc">Save synced lyrics as .lrc files
+          <span class="hint" id="lrcHint">Plain lyrics are always embedded. Synced files scroll with the song in Doppler, Longplay, VLC and similar players, not in Apple Music.</span></label>
+      </div>
+
+      <div class="block" role="group" aria-labelledby="l-mode">
+        <p class="lbl" id="l-mode">If you've downloaded a song before</p>
+        <div class="pick">
+          <input type="radio" name="mode" id="m-new" value="new" checked><label for="m-new"><b>Skip it</b><span>Nothing is downloaded twice</span></label>
+          <input type="radio" name="mode" id="m-all" value="all"><label for="m-all"><b>Download it again</b><span>Replaces the existing file</span></label>
+        </div>
+      </div>
+
+      <details>
+        <summary>More options</summary>
+        <div class="grid">
+          <div class="field" style="grid-column:1/-1"><label for="out_dir">Save to folder</label><div class="pathrow"><input type="text" id="out_dir" autocomplete="off"><button type="button" class="btn" id="pick">Choose…</button></div></div>
+          <div class="field"><label for="jobs">Downloads at once</label>
+            <select id="jobs"><option>2</option><option>4</option><option selected>6</option><option>8</option><option>12</option></select></div>
+          <div class="field"><label for="limit">Only the first</label><input type="number" id="limit" min="1" inputmode="numeric" placeholder="All tracks"></div>
+          <div class="field" style="grid-column:1/-1"><label for="engVer">Downloader engine</label><div class="pathrow"><input type="text" id="engVer" readonly value="Checking…"><button type="button" class="btn" id="engBtn">Check again</button></div>
+            <p class="hint">YouTube changes often. If downloads start failing, update this, then restart Platypod.</p></div>
+          <div class="field"><label for="cookies">Use login from</label>
+            <select id="cookies"><option value="">No browser</option><option>safari</option><option>chrome</option><option>firefox</option><option>edge</option><option>brave</option></select>
+            <p class="hint">For private playlists and age-restricted videos.</p></div>
+        </div>
+      </details>
+    </section>
+
+    <section aria-labelledby="h-go">
+      <h2 id="h-go"><span class="n">3</span>Download</h2>
+      <div class="actions">
+        <button type="submit" class="btn primary" id="start">Download</button>
+        <button type="button" class="btn" id="stop" disabled>Stop</button>
+        <button type="button" class="btn" id="reveal">Open folder</button>
+        <button type="button" class="btn hide" id="retry">Retry failed</button>
+      </div>
+      <div class="switch"><input type="checkbox" id="sound" checked><label for="sound">Play a sound when finished</label></div>
+
+      <div class="block">
+      <div class="pack" id="pack" role="progressbar" aria-label="Download progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <div class="pack-head"><img id="packMascot" src="/logo-idle.png" alt="" width="32" height="32"><span class="pack-num" id="packNum">Nothing queued</span><span class="pack-pct" id="pct">0%</span></div>
+        <div class="cells" id="cells" aria-hidden="true"></div>
+        <ul class="legend" aria-hidden="true"><li><i class="cell done"></i>Saved</li><li><i class="cell skip"></i>Skipped</li><li><i class="cell fail"></i>Failed</li><li><i class="cell now"></i>Working</li></ul>
+      </div>
+      <p id="summary" role="status" aria-live="polite">Ready when you are.</p>
+      </div>
+      <div class="block">
+
+      <div class="filters" role="group" aria-label="Filter the activity list" id="filters">
+        <button type="button" data-f="all" aria-pressed="true">All <span id="c-all">0</span></button>
+        <button type="button" data-f="ok" aria-pressed="false">Saved <span id="c-ok">0</span></button>
+        <button type="button" data-f="skip" aria-pressed="false">Skipped <span id="c-skip">0</span></button>
+        <button type="button" data-f="fail" aria-pressed="false">Failed <span id="c-fail">0</span></button>
+      </div>
+      <ul id="log" tabindex="0" aria-label="Activity"><li><span class="empty">Nothing yet. Paste a link and press Download.</span></li></ul>
+      </div>
+    </section>
+
+    <section aria-labelledby="h-send">
+      <h2 id="h-send"><span class="n">4</span>Send to your device</h2>
+      <div class="block">
+        <div class="devs" id="devs"></div>
+        <div class="switch"><input type="checkbox" id="auto" checked><label for="auto">Send automatically when a download finishes<span class="hint">Uses any phone that is plugged in.</span></label></div>
+        <p class="hint" id="sendHint">Checking what is connected…</p>
+        <p id="sendMsg" role="status" aria-live="polite" class="sendmsg"></p>
+      </div>
+      <div class="actions"><button type="button" class="btn" id="recheck">Check again</button><button type="button" class="btn hide" id="xstop">Stop sending</button></div>
+    </section>
+  </form>
+
+  <footer id="disc">For educational purposes only. Only download content you own or have permission to copy.</footer>
+</main>
+
+<script>window.__T = "__TOKEN__";</script>
+<script>
+const T = window.__T || new URLSearchParams(location.search).get('t') || sessionStorage.t || '';
+sessionStorage.t = T; history.replaceState(null, '', location.pathname);
+const $ = id => document.getElementById(id);
+const api = (p, b) => fetch(p, {method: b ? 'POST' : 'GET', headers: {'X-Token': T, 'Content-Type': 'application/json'}, body: b ? JSON.stringify(b) : undefined}).then(r => r.json());
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+
+/* settings are remembered between visits */
+const FIELDS = ['urls',  'audio_fmt', 'video_fmt', 'quality', 'out_dir', 'jobs', 'limit', 'cookies'];
+let defaults = {}, saved = {};
+try { saved = JSON.parse(localStorage.platypod || '{}'); } catch (e) {}
+const kind = () => document.querySelector('[name=kind]:checked').value;
+const mode = () => document.querySelector('[name=mode]:checked').value;
+function remember(k = kind()) {
+  const s = {kind: kind(), mode: mode(), lrc: $('lrc').checked, auto: $('auto').checked, sound: $('sound').checked};
+  FIELDS.forEach(f => s[f] = $(f).value);
+  s.out_dirs = {...(saved.out_dirs || {}), [k]: $('out_dir').value};
+  saved = s; localStorage.platypod = JSON.stringify(s);
+}
+function restore() {
+  if (saved.kind) $('k-' + saved.kind).checked = true;
+  if (saved.mode) $('m-' + saved.mode).checked = true;
+  if (saved.lrc !== undefined) $('lrc').checked = saved.lrc;
+  if (saved.auto !== undefined) $('auto').checked = saved.auto;
+  if (saved.sound !== undefined) $('sound').checked = saved.sound;
+  FIELDS.forEach(f => { if (f !== 'out_dir' && saved[f] !== undefined) $(f).value = saved[f]; });
+}
+function syncUI() {
+  const v = kind() === 'video';
+  $('audioOpts').classList.toggle('hide', v); $('videoOpts').classList.toggle('hide', !v); $('lrcRow').classList.toggle('hide', v);
+  $('out_dir').value = (saved.out_dirs && saved.out_dirs[kind()]) || defaults[kind()] || '';
+  $('fmtHint').textContent = v ? 'MP4 uses H.264 and AAC, which iPhones play.' : 'Always saved at the best quality YouTube offers.';
+  renderGuide(); libStat();
+}
+
+/* link detection: say what was found before the button is pressed */
+const SITES = [[/youtu(be\.com|\.be)/, 'YouTube'], [/spotify\.|spoti\.fi/, 'Spotify']];
+const IDLE_HINT = 'One link per line. Works with YouTube, YouTube Music and Spotify.';
+const LINK_RE = /https?:\/\/(?:[\w-]+\.)*(?:youtube\.com|youtu\.be|spotify\.com|spotify\.link)\/[^\s"'<>]+|spotify:(?:playlist|album|track):\w+/gi;
+function describe(l) {
+  if (/^spotify:/.test(l)) return 'Spotify ' + l.split(':')[1];
+  if (!SITES.find(([re]) => re.test(l))) return null;
+  if (/spotify\.|spoti\.fi/.test(l)) return 'Spotify ' + ((l.match(/\/(playlist|album|track)\//) || [])[1] || 'link');
+  const music = /music\.youtube/.test(l);
+  return (music ? 'YouTube Music ' : 'YouTube ') + (/[?&]list=/.test(l) ? 'playlist' : music ? 'track' : 'video');
+}
+function scan() {
+  schedulePreview();
+  const raw = $('urls').value.split('\n'), warn = [], chips = [];
+  raw.forEach((l, i) => {
+    l = l.trim(); if (!l) return;
+    if (!/^(https?:\/\/\S+|spotify:\S+)$/i.test(l)) { warn.push(`Line ${i + 1} is not a link.`); return; }
+    const d = describe(l);
+    if (!d) warn.push(`Line ${i + 1}: only YouTube, YouTube Music and Spotify links work.`); else chips.push([i, d, l]);
+  });
+  const el = $('detect');
+  el.style.color = warn.length ? 'var(--bad)' : '';
+  el.textContent = !chips.length && !warn.length ? IDLE_HINT : [chips.length ? `${chips.length} link${chips.length > 1 ? 's' : ''} ready.` : '', ...warn].join(' ').trim();
+  $('chips').innerHTML = chips.map(([i, d, l]) => `<li class="chip" title="${esc(l)}">${esc(d)}<button type="button" data-line="${i}" aria-label="Remove ${esc(d)}">×</button></li>`).join('');
+  setMood();
+  return chips.length;
+}
+
+/* clipboard: the local app reads it, so links on the clipboard show up without a permission prompt */
+let clipSeen = '';
+async function clipLinks(userAsked) {
+  try { const r = await api('/api/clipboard'); if (r.links && r.links.length) return r.links; } catch (e) {}
+  if (!userAsked) return [];
+  try { return (await navigator.clipboard.readText()).match(LINK_RE) || []; } catch (e) { return []; }
+}
+const newOnes = links => { const have = new Set($('urls').value.split('\n').map(x => x.trim())); return [...new Set(links)].filter(l => !have.has(l)); };
+function addLinks(links) {
+  const cur = $('urls').value.replace(/\s+$/, '');
+  $('urls').value = (cur ? cur + '\n' : '') + links.join('\n') + '\n';
+  $('urls').dispatchEvent(new Event('input')); remember(); $('clip').classList.add('hide');
+}
+async function checkClip() {
+  const links = newOnes(await clipLinks(false)), sig = links.join('\n');
+  if (!links.length || sig === clipSeen) { $('clip').classList.add('hide'); return; }
+  $('clipText').textContent = `${links.length} link${links.length > 1 ? 's' : ''} on your clipboard`;
+  $('clip').classList.remove('hide'); $('clip').dataset.sig = sig;
+}
+
+/* format guide */
+const GUIDE = {
+  audio: {items: [
+    ['m4a', 'M4A (AAC)', 'Apple’s format. Plays on every iPhone and Mac and keeps cover art and lyrics in Apple Music. Small files. Pick this for Apple devices.'],
+    ['mp3', 'MP3', 'The old reliable. Plays on everything: cars, old players, any phone. Files are a little bigger for the same sound.'],
+    ['flac', 'FLAC', 'Lossless, so saving it loses nothing, but files are 3 to 5 times bigger. YouTube’s audio is not lossless to begin with, so this mostly helps if you edit or archive.']],
+    note: 'Always the best quality YouTube has: MP3 at 320 kbps, M4A at 256 kbps. YouTube’s own audio tops out near 128–160 kbps (256 with Premium), so a bigger number cannot add detail.'},
+  video: {items: [
+    ['mp4', 'MP4', 'Plays on iPhone, Mac, Windows and TVs. Uses H.264, the most compatible video type.'],
+    ['mkv', 'MKV', 'A flexible container that keeps the best video YouTube has. Great in VLC and Plex, but iPhones will not play it directly.'],
+    ['webm', 'WebM', 'Google’s open format. Small files that play in Chrome and on Android, but support on Apple devices is limited.']],
+    note: 'Higher resolution is sharper but the file is bigger. 1080p is a good default; 4K files are huge. Above 1080p, MP4 may use VP9 or AV1, which iPhones cannot play.'}
+};
+function renderGuide() {
+  const k = kind(), sel = $(k === 'video' ? 'video_fmt' : 'audio_fmt').value;
+  $('guide').innerHTML = '<dl>' + GUIDE[k].items.map(([v, n, t]) => `<div class="${v === sel ? 'cur' : ''}"><dt>${n}</dt><dd>${t}</dd></div>`).join('') + `</dl><p class="hint">${GUIDE[k].note}</p>`;
+}
+
+/* themes: Auto follows the system; the rest are fixed looks */
+const THEMES = [['auto', 'Auto', '#eaf7f5', '#06201e'], ['light', 'Light', '#ffffff', '#00a295'], ['dark', 'Dark', '#06201e', '#2fd0c0'],
+  ['fedora', 'Fedora', '#f4eadc', '#6b3f1d'], ['midnight', 'Midnight', '#0d1226', '#8fa8ff']];
+let theme = 'auto';
+function applyTheme(t) {
+  if (!THEMES.some(x => x[0] === t)) t = 'auto';
+  theme = t;
+  if (t === 'auto') document.documentElement.removeAttribute('data-theme'); else document.documentElement.setAttribute('data-theme', t);
+  const [, name, c1, c2] = THEMES.find(x => x[0] === t), b = $('themeBtn');
+  b.querySelector('span').textContent = t === 'auto' ? 'Auto: ' + (matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light') + ' now' : name;
+  b.firstChild.style.cssText = `--c1:${c1};--c2:${c2}`;
+  document.querySelectorAll('#themeMenu button').forEach(x => x.setAttribute('aria-checked', x.dataset.t === t));
+  try { localStorage.platypodTheme = t; } catch (e) {}
+}
+$('themeMenu').innerHTML = THEMES.map(([id, name, c1, c2]) => `<li role="none"><button type="button" role="menuitemradio" data-t="${id}" aria-checked="false"><i style="--c1:${c1};--c2:${c2}"></i>${id === 'auto' ? 'Auto (system)' : name}</button></li>`).join('');
+function menu(open) { $('themeMenu').classList.toggle('hide', !open); $('themeBtn').setAttribute('aria-expanded', open); if (open) $('themeMenu').querySelector('[aria-checked=true]').focus(); }
+$('themeBtn').onclick = () => menu($('themeMenu').classList.contains('hide'));
+$('themeMenu').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; applyTheme(b.dataset.t); menu(false); $('themeBtn').focus(); });
+document.addEventListener('click', e => { if (!e.target.closest('.themewrap')) menu(false); });
+$('themeMenu').addEventListener('keydown', e => {
+  const items = [...$('themeMenu').querySelectorAll('button')], i = items.indexOf(document.activeElement);
+  if (e.key === 'Escape') { menu(false); $('themeBtn').focus(); }
+  else if (e.key === 'ArrowDown') { e.preventDefault(); items[(i + 1) % items.length].focus(); }
+  else if (e.key === 'ArrowUp') { e.preventDefault(); items[(i - 1 + items.length) % items.length].focus(); }
+});
+applyTheme(localStorage.platypodTheme || 'auto');
+
+const validLinks = () => $('urls').value.split('\n').map(l => l.trim()).filter(l => /^(https?:\/\/\S+|spotify:\S+)$/i.test(l));
+const opts = () => ({kind: kind(), audio_fmt: $('audio_fmt').value, video_fmt: $('video_fmt').value, quality: $('quality').value,
+  out_dir: $('out_dir').value, jobs: $('jobs').value, mode: mode(), lrc: $('lrc').checked, limit: $('limit').value, cookies_from_browser: $('cookies').value});
+const fmtBytes = b => b >= 1e9 ? (b / 1e9).toFixed(1) + ' GB' : Math.max(1, Math.round(b / 1e6)) + ' MB';
+
+/* what is in the folder already, and what pasting these links would add */
+async function libStat() {
+  try { const r = await api('/api/library?folder=' + encodeURIComponent($('out_dir').value));
+    $('lib').textContent = r.count ? `${r.count.toLocaleString()} ${kind() === 'video' ? 'videos' : 'songs'}, ${fmtBytes(r.bytes)}, in your folder` : ''; } catch (e) {}
+}
+let pvTimer, pvSeq = 0; const pvCache = {};
+const schedulePreview = () => { clearTimeout(pvTimer); pvTimer = setTimeout(runPreview, 900); };
+async function runPreview() {
+  const el = $('preview'), urls = validLinks();
+  if (!urls.length || mode() === 'all') { el.textContent = ''; return; }
+  const my = ++pvSeq, key = JSON.stringify([urls, $('out_dir').value, kind(), $('limit').value, mode()]);
+  el.textContent = 'Reading your links…';
+  let r = pvCache[key];
+  if (!r) { try { r = await api('/api/preview', {urls, options: opts()}); } catch (e) { r = null; }
+    if (my !== pvSeq) return; if (r && !r.error) pvCache[key] = r; }
+  if (!r || r.error) { el.textContent = ''; return; }
+  const ok = r.links.filter(l => !l.error), bad = r.links.length - ok.length;
+  const tot = ok.reduce((a, l) => a + l.total, 0), have = ok.reduce((a, l) => a + l.have, 0), fresh = tot - have;
+  el.textContent = (ok.length ? `${tot} song${tot === 1 ? '' : 's'} found. ${have ? have + ' already saved, ' : ''}${fresh ? fresh + ' new to download.' : 'nothing new to download.'}` : '')
+    + (bad ? ` ${bad} link${bad > 1 ? 's' : ''} could not be read.` : '');
+}
+
+/* recent links */
+const recent = () => { try { return JSON.parse(localStorage.platypodRecent || '[]'); } catch (e) { return []; } };
+function renderRecent() {
+  const r = recent(); $('recent').classList.toggle('hide', !r.length);
+  $('recentList').innerHTML = r.map(u => `<li><button type="button" data-u="${esc(u)}">${esc(describe(u) || 'Link')}<small>${esc(u)}</small></button></li>`).join('');
+}
+function pushRecent(urls) { try { localStorage.platypodRecent = JSON.stringify([...new Set([...urls, ...recent()])].slice(0, 8)); } catch (e) {} renderRecent(); }
+
+/* sound, title and time left */
+function chime() {
+  try { const c = new (window.AudioContext || window.webkitAudioContext)();
+    [[659.25, 0], [880, .16], [1318.5, .32]].forEach(([f, t]) => { const o = c.createOscillator(), g = c.createGain(), at = c.currentTime + t;
+      o.type = 'sine'; o.frequency.value = f; g.gain.setValueAtTime(0, at); g.gain.linearRampToValueAtTime(.12, at + .02); g.gain.exponentialRampToValueAtTime(.001, at + .5);
+      o.connect(g); g.connect(c.destination); o.start(at); o.stop(at + .55); }); } catch (e) {}
+}
+let runStart = 0;
+function eta(s) {
+  if (!runStart || s.done < 2 || s.done >= s.total) return '';
+  const sec = (Date.now() - runStart) / 1000 / s.done * (s.total - s.done);
+  return sec < 60 ? 'under a minute left' : sec < 5400 ? `about ${Math.round(sec / 60)} min left` : `about ${(sec / 3600).toFixed(1)} h left`;
+}
+
+/* quick tour (first visit, and from the link at the bottom) */
+const TOUR = [
+  ['#urls', 'Paste your links', 'YouTube, YouTube Music or Spotify, one per line. Links on your clipboard are offered automatically, and you can drop them in too.'],
+  ['[aria-labelledby=l-kind]', 'Music or video', 'Music saves tagged audio with cover art and lyrics. Video saves a file with subtitles.'],
+  ['#audioOpts:not(.hide),#videoOpts:not(.hide)', 'Pick a format', 'Not sure which? Tap the i for a short guide. Audio is always saved at the best quality available.'],
+  ['#start', 'Download', 'Press it and watch the pack fill up: one pill per song. Songs you already have are skipped.'],
+  ['section[aria-labelledby=h-send]', 'Send it to your phone', 'Plug in an iPhone or Android phone and it shows up here. Android gets the files directly. iPhone gets them added to Apple Music, then you sync.'],
+  ['#themeBtn', 'Make it yours', 'Pick a theme. Press Esc any time to close this tour.']];
+let tourAt = -1, tourEls = null;
+const tourTarget = i => document.querySelector(TOUR[i][0]);
+function tourPlace() {
+  if (!tourEls) return;
+  const t = tourTarget(tourAt); if (!t) return;
+  const r = t.getBoundingClientRect(), pad = 8, h = tourEls.hole.style, p = tourEls.pop;
+  h.top = r.top - pad + 'px'; h.left = r.left - pad + 'px'; h.width = r.width + pad * 2 + 'px'; h.height = r.height + pad * 2 + 'px';
+  const ph = p.offsetHeight, below = r.bottom + pad + 12 + ph < innerHeight;
+  p.style.top = Math.max(12, below ? r.bottom + pad + 12 : r.top - pad - 12 - ph) + 'px';
+  p.style.left = Math.min(Math.max(12, r.left), innerWidth - p.offsetWidth - 12) + 'px';
+}
+function tourShow(i) {
+  const dir = i >= tourAt ? 1 : -1;
+  while (i >= 0 && i < TOUR.length && !tourTarget(i)) i += dir;
+  if (i < 0) i = 0; if (i >= TOUR.length) return tourEnd();
+  tourAt = i; const [, title, text] = TOUR[i], last = i === TOUR.length - 1, p = tourEls.pop;
+  p.innerHTML = `<b id="tourT">${esc(title)}</b><p>${esc(text)}</p><div class="tour-nav"><span>${i + 1} of ${TOUR.length}</span>
+    <button type="button" class="btn" data-a="skip">Skip</button>${i ? '<button type="button" class="btn" data-a="back">Back</button>' : ''}
+    <button type="button" class="btn primary" data-a="next">${last ? 'Done' : 'Next'}</button></div>`;
+  tourTarget(i).scrollIntoView({block: 'center', behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth'});
+  tourPlace(); setTimeout(tourPlace, 350); p.querySelector('[data-a=next]').focus();
+}
+function tourEnd() { if (tourEls) { tourEls.root.remove(); tourEls = null; document.removeEventListener('keydown', tourKey); removeEventListener('resize', tourPlace); removeEventListener('scroll', tourPlace, true); }
+  tourAt = -1; try { localStorage.platypodTour = '1'; } catch (e) {} }
+function tourKey(e) { if (e.key === 'Escape') tourEnd(); else if (e.key === 'ArrowRight') tourShow(tourAt + 1); else if (e.key === 'ArrowLeft') tourShow(tourAt - 1); }
+function tour() {
+  tourEnd(); const root = document.createElement('div'); root.id = 'tour'; root.setAttribute('role', 'dialog'); root.setAttribute('aria-modal', 'true'); root.setAttribute('aria-labelledby', 'tourT');
+  root.innerHTML = '<div class="tour-hole"></div><div class="tour-pop"></div>'; document.body.appendChild(root);
+  tourEls = {root, hole: root.firstChild, pop: root.lastChild};
+  tourEls.pop.addEventListener('click', e => { const a = e.target.dataset.a; if (a === 'next') tourShow(tourAt + 1); else if (a === 'back') tourShow(tourAt - 1); else if (a === 'skip') tourEnd(); });
+  document.addEventListener('keydown', tourKey); addEventListener('resize', tourPlace); addEventListener('scroll', tourPlace, true); tourShow(0);
+}
+
+/* run */
+let since = 0, timer, items = [], outs = [], cellState = [], filter = 'all', cnt = {all: 0, ok: 0, skip: 0, fail: 0};
+async function start(e, retry) {
+  e && e.preventDefault();
+  const sum = $('summary');
+  if (!scan()) { sum.textContent = 'Add at least one link first.'; sum.className = 'bad'; $('urls').focus(); return; }
+  remember();
+  const o = opts(); if (retry) o.mode = 'new';
+  const r = await api('/api/start', {urls: validLinks(), options: o});
+  if (r.error) { sum.textContent = r.error; sum.className = 'bad'; return; }
+  pushRecent(validLinks()); runStart = 0;
+  since = 0; items = []; outs = []; cellState = []; cnt = {all: 0, ok: 0, skip: 0, fail: 0}; renderLog(); poll();
+}
+const kindOf = e => e.status === 'ok' ? 'ok' : e.status === 'fail' ? 'fail' : 'skip';
+function addItems(evs) {
+  for (const e of evs) {
+    if (e.type === 'item') { const k = kindOf(e); items.push({k, name: e.name, info: e.info}); outs.push(k); cnt[k]++; cnt.all++; }
+    else if (e.type === 'error') { items.push({k: 'fail', name: e.url || 'Error', info: e.msg}); cnt.fail++; cnt.all++; }
+    else if (e.type === 'plan') items.push({k: 'info', name: e.title, info: `${e.listed} tracks, ${e.skipped} already done, ${e.total} to download`});
+    else if (e.type === 'info') items.push({k: 'info', name: e.msg, info: ''});
+  }
+}
+const TAG = {ok: ['Saved', 'ok'], fail: ['Failed', 'fail'], skip: ['Skipped', 'skip'], info: ['Info', 'skip']};
+function renderLog() {
+  const vis = items.filter(i => filter === 'all' || i.k === filter);
+  const log = $('log'), atEnd = log.scrollTop + log.clientHeight >= log.scrollHeight - 40;
+  log.innerHTML = vis.length ? vis.map(i => `<li><span class="tag ${TAG[i.k][1]}">${TAG[i.k][0]}</span><span>${esc(i.name)}${i.info ? `<small>${esc(i.info)}</small>` : ''}</span>${i.k === 'ok' ? `<button type="button" class="show" data-n="${esc(i.name)}">Show</button>` : ''}</li>`).join('')
+    : `<li><span class="empty">${items.length ? 'Nothing in this filter.' : 'Nothing yet. Paste a link and press Download.'}</span></li>`;
+  if (atEnd) log.scrollTop = log.scrollHeight;
+  for (const k of Object.keys(cnt)) $('c-' + k).textContent = cnt[k];
+}
+/* the progress mascot reacts: plain when idle, earphones in once links are ready, happy while downloading, dancing when done */
+const MOODS = ['idle', 'ready', 'happy', 'done'];
+['main', ...MOODS].forEach(m => { new Image().src = `/logo-${m}.png`; });
+function mood(m) { for (const id of ['packMascot']) { const el = $(id), u = `/logo-${m}.png`; if (!el.src.endsWith(u)) el.src = u; } }
+let running = false, finished = false;
+function setMood() { mood(running ? 'happy' : finished ? 'done' : $('chips').children.length ? 'ready' : 'idle'); }
+function renderPack(s, run) {
+  const total = s.total, N = total ? Math.min(total, 240) : 24, r = total ? Math.ceil(total / N) : 1, box = $('cells');
+  if (box.children.length !== N) { box.innerHTML = Array.from({length: N}, (_, i) => `<i class="cell" style="--i:${i}"></i>`).join(''); cellState = []; }
+  const act = run ? Math.max(1, s.active.length) : 0;
+  for (let k = 0; k < N; k++) {
+    const a = k * r, b = Math.min(total, a + r); let st = '';
+    if (total && b <= s.done) { const sl = outs.slice(a, b); st = sl.includes('fail') ? 'fail' : sl.every(x => x === 'skip') ? 'skip' : 'done'; }
+    else if (total && run && a < s.done + act) st = 'now';
+    if (cellState[k] !== st) { box.children[k].className = 'cell' + (st ? ' ' + st : ''); cellState[k] = st; }
+  }
+  box.classList.toggle('wave', run && !total);
+  box.classList.toggle('celebrate', !run && total > 0 && s.done >= total && !outs.includes('fail'));
+}
+let wasRunning = false;
+async function poll() {
+  clearTimeout(timer);
+  const s = await api('/api/status?since=' + since); since = s.next;
+  addItems(s.events); renderLog();
+  const run = s.state === 'running', p = s.total ? Math.min(1, s.done / s.total) : 0;
+  running = run; finished = !run && s.total > 0 && s.done >= s.total && s.failed === 0; if (run && !runStart) runStart = Date.now(); renderPack(s, run); setMood();
+  $('pack').setAttribute('aria-valuenow', Math.round(p * 100)); $('pct').textContent = Math.round(p * 100) + '%';
+  $('packNum').textContent = s.total ? `${s.done} of ${s.total}` + (run && eta(s) ? ' · ' + eta(s) : '') : run ? 'Reading your links' : 'Nothing queued';
+  document.title = run && s.total ? `${s.done}/${s.total} · Platypod` : 'Platypod';
+  $('retry').classList.toggle('hide', run || !cnt.fail);
+  const sum = $('summary');
+  if (run) { sum.className = ''; sum.textContent = s.total ? `Downloading ${s.done} of ${s.total}. ${s.ok} saved, ${s.skipped} skipped, ${s.failed} failed.${s.active.length ? ' Now: ' + s.active[0] : ''}` : 'Reading your links…'; }
+  else if (s.summary) { const d = s.summary; sum.className = d.failed ? 'bad' : '';
+    sum.textContent = `${s.state === 'stopped' ? 'Stopped' : 'Finished'}: ${d.ok} saved, ${d.skipped} skipped, ${d.failed} failed.` + (d.failed ? ' Failed items are retried next time you run it.' : ''); }
+  $('start').disabled = run; $('stop').disabled = !run; $('start').textContent = run ? 'Downloading…' : 'Download';
+  if (wasRunning && !run) { libStat(); if ($('sound').checked && s.state !== 'stopped') chime(); }
+  if (wasRunning && !run && s.ok > 0 && $('auto').checked) autoSend();
+  wasRunning = run;
+  if (run) timer = setTimeout(poll, 800);
+}
+
+/* send to a device */
+const sendFiles = () => ({scope: items.some(i => i.k === 'ok') ? 'last' : 'folder', folder: $('out_dir').value});
+async function targets() {
+  let t; try { t = await api('/api/transfer/targets'); } catch (e) { t = {error: 1}; }
+  if (t.error) { $('sendHint').textContent = 'Cannot reach Platypod. If it was restarted, open its newest link again.'; $('devs').innerHTML = ''; return; }
+  const b = [], mac = t.system === 'Darwin', win = t.system === 'Windows';
+  if (t.apple && (mac || win)) b.push(`<button type="button" class="dev" data-t="apple"><b>Add to ${mac ? 'Apple Music' : 'iTunes'}</b><span>${(t.iphones || []).length ? 'Connected: ' + t.iphones.map(p => esc(p.name)).join(', ') + '. ' : 'No iPhone needed to add them. '}An iPhone then gets them when you sync it in ${mac ? 'Finder' : 'iTunes'} (switch on Wi-Fi sync there and it updates by itself).</span></button>`);
+  if (!t.adb) b.push(`<button type="button" class="dev" data-t="setup"><b>Turn on Android transfer</b><span>One-time, 12 MB: fetches Google\u2019s USB tool.</span></button>`);
+  for (const d of t.android.devices) b.push(`<button type="button" class="dev" data-t="android" data-d="${esc(d.id)}"><b>Send to ${esc(d.name)}</b><span>Android phone, over USB. Saved in Music/Platypod.</span></button>`);
+  $('devs').innerHTML = b.join(''); if (!$('xstop').classList.contains('hide')) document.querySelectorAll('.dev').forEach(x => x.disabled = true);
+  $('sendHint').textContent = [
+    b.length ? '' : 'Plug in your phone and press Check again.',
+    t.apple || !(mac || win) ? '' : 'For iPhone, install ' + (mac ? 'the Music app.' : 'iTunes.'),
+    (t.iphones || []).length || !t.apple ? '' : 'iPhone: unlock it and tap Trust on the prompt.',
+    t.android.devices.length || !t.adb ? '' : t.android.note].filter(Boolean).join(' ');
+}
+async function pollSend() {
+  const s = await api('/api/transfer/status'), m = $('sendMsg');
+  m.className = 'sendmsg' + (s.state === 'error' ? ' bad' : '');
+  const busy = s.state === 'running' || s.state === 'waiting';
+  m.textContent = s.state === 'running' ? `Sending ${s.done} of ${s.total}. ${s.msg}` : s.msg;
+  $('xstop').classList.toggle('hide', !busy);
+  document.querySelectorAll('.dev').forEach(x => x.disabled = busy);
+  if (busy) setTimeout(pollSend, 700);
+}
+$('devs').addEventListener('click', async e => {
+  const b = e.target.closest('.dev'); if (!b) return;
+  if (b.dataset.t === 'setup') { b.disabled = true; $('sendMsg').className = 'sendmsg'; $('sendMsg').textContent = 'Downloading the USB tool…';
+    try { const r = await api('/api/transfer/setup-android', {}); $('sendMsg').textContent = r.error ? r.error : 'Android transfer is ready. Plug in your phone with USB debugging on.'; $('sendMsg').className = 'sendmsg' + (r.error ? ' bad' : ''); }
+    catch (x) { $('sendMsg').textContent = 'Download failed. Check your connection and try again.'; $('sendMsg').className = 'sendmsg bad'; }
+    return targets(); }
+  const r = await api('/api/transfer', {target: b.dataset.t, device: b.dataset.d || '', ...sendFiles()});
+  if (r.error) { $('sendMsg').className = 'sendmsg bad'; $('sendMsg').textContent = r.error; } else pollSend();
+});
+async function autoSend() {
+  for (const b of [...document.querySelectorAll('.dev')].filter(x => x.dataset.t === 'apple' || x.dataset.t === 'android')) {
+    const r = await api('/api/transfer', {target: b.dataset.t, device: b.dataset.d || '', scope: 'last', folder: $('out_dir').value});
+    if (r.error) { $('sendMsg').className = 'sendmsg bad'; $('sendMsg').textContent = r.error; return; }
+    for (;;) { await new Promise(x => setTimeout(x, 800)); const s = await api('/api/transfer/status'); pollSend(); if (s.state !== 'running' && s.state !== 'waiting') break; }
+  }
+}
+$('recheck').onclick = targets; $('xstop').onclick = () => api('/api/transfer/cancel', {});
+addEventListener('focus', targets); setInterval(() => { if (!document.hidden) targets(); }, 3000);
+
+$('retry').onclick = () => start(null, true);
+$('log').addEventListener('click', e => { const b = e.target.closest('.show'); if (b) api('/api/reveal-file', {name: b.dataset.n}); });
+$('recentList').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const n = newOnes([b.dataset.u]); if (n.length) addLinks(n); });
+$('sound').addEventListener('change', () => { if ($('sound').checked) chime(); });
+$('tourBtn').onclick = tour;
+$('engBtn').onclick = async () => {
+  const b = $('engBtn'), upd = b.dataset.upd === '1'; b.disabled = true;
+  try { if (upd) { $('engVer').value = 'Updating…'; const r = await api('/api/engine/update', {}); $('engVer').value = r.error ? r.error : `Updated to ${r.version}. Restart Platypod to use it.`; b.dataset.upd = ''; b.textContent = 'Check again'; }
+    else await engine(); } catch (e) { $('engVer').value = 'Could not update. Check your connection.'; } finally { b.disabled = false; }
+};
+async function engine() {
+  try { const r = await api('/api/engine'); if (r.error) return; const newer = r.latest && r.latest !== r.version;
+    $('engVer').value = `yt-dlp ${r.version}` + (newer ? ` (${r.latest} available)` : r.latest ? ' (up to date)' : ' (could not check)');
+    $('engBtn').dataset.upd = newer ? '1' : ''; $('engBtn').textContent = newer ? 'Update' : 'Check again'; } catch (e) {}
+}
+/* paste anywhere, or drop links / a .txt of links onto the page */
+document.addEventListener('paste', e => { if (e.target.closest('input,textarea,select')) return;
+  const l = (e.clipboardData.getData('text') || '').match(LINK_RE); if (l && l.length) { e.preventDefault(); const n = newOnes(l); if (n.length) addLinks(n); } });
+document.addEventListener('dragover', e => { e.preventDefault(); document.body.classList.add('dragging'); });
+document.addEventListener('dragleave', e => { if (!e.relatedTarget) document.body.classList.remove('dragging'); });
+document.addEventListener('drop', async e => {
+  e.preventDefault(); document.body.classList.remove('dragging');
+  let text = e.dataTransfer.getData('text/uri-list') || e.dataTransfer.getData('text/plain') || '';
+  for (const f of e.dataTransfer.files) if (/\.(txt|csv|md)$/i.test(f.name) || f.type.startsWith('text/')) text += '\n' + await f.text();
+  const n = newOnes(text.match(LINK_RE) || []); if (n.length) addLinks(n);
+});
+document.querySelectorAll('input,select,textarea').forEach(el => el.addEventListener('change', () => { schedulePreview(); if (el.id === 'out_dir') libStat(); }));
+
+/* wiring */
+$('form').addEventListener('submit', start);
+$('urls').addEventListener('keydown', e => { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) start(e); });
+$('urls').addEventListener('input', scan);
+$('chips').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return;
+  const lines = $('urls').value.split('\n'); lines.splice(+b.dataset.line, 1); $('urls').value = lines.join('\n'); scan(); remember(); });
+$('clearBtn').onclick = () => { $('urls').value = ''; scan(); remember(); $('urls').focus(); };
+$('pasteBtn').onclick = async () => { const l = newOnes(await clipLinks(true));
+  if (l.length) addLinks(l); else { $('detect').style.color = ''; $('detect').textContent = 'No new YouTube or Spotify links on your clipboard.'; } };
+$('clipPaste').onclick = async () => { addLinks(newOnes(await clipLinks(false))); };
+$('clipX').onclick = () => { clipSeen = $('clip').dataset.sig || ''; $('clip').classList.add('hide'); };
+addEventListener('focus', checkClip); document.addEventListener('visibilitychange', () => { if (!document.hidden) checkClip(); });
+document.querySelectorAll('.info').forEach(b => b.addEventListener('click', () => {
+  const open = $('guide').classList.toggle('hide') === false;
+  document.querySelectorAll('.info').forEach(x => x.setAttribute('aria-expanded', open)); if (open) renderGuide(); }));
+let prevKind = 'audio';
+document.querySelectorAll('[name=kind]').forEach(r => r.addEventListener('change', () => { remember(prevKind); prevKind = kind(); syncUI(); }));
+$('audio_fmt').addEventListener('change', syncUI); $('video_fmt').addEventListener('change', renderGuide);
+$('stop').onclick = () => api('/api/cancel', {});
+$('pick').onclick = async () => {
+  $('pick').disabled = true;
+  try { const r = await api('/api/pick-folder', {path: $('out_dir').value}); if (r.path) { $('out_dir').value = r.path; remember(); } else if (r.error) alert(r.error); }
+  finally { $('pick').disabled = false; }
+};
+$('reveal').onclick = () => api('/api/reveal', {path: $('out_dir').value});
+$('filters').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; filter = b.dataset.f;
+  document.querySelectorAll('#filters button').forEach(x => x.setAttribute('aria-pressed', x === b)); renderLog(); });
+document.querySelectorAll('input,select,textarea').forEach(el => el.addEventListener('change', remember));
+
+api('/api/defaults').then(d => {
+  if (d.error) { $('summary').textContent = 'This page needs its access link. Open the link printed in the terminal again.'; $('summary').className = 'bad'; $('start').disabled = true; return; }
+  defaults = d;
+  if (!d.ffmpeg) { $('summary').textContent = 'ffmpeg is not installed. Install it first (Mac: brew install ffmpeg, Windows: winget install ffmpeg), then restart.'; $('summary').className = 'bad'; } $('disc').textContent = d.disclaimer; restore(); prevKind = kind(); syncUI(); scan(); poll(); checkClip(); targets(); pollSend(); renderRecent(); engine(); libStat();
+  if (!localStorage.platypodTour) setTimeout(tour, 700); });
+</script>
+</body>
+</html>

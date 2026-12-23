@@ -1,0 +1,5 @@
+yt-dlp
+mutagen
+imageio-ffmpeg
+# optional: a real native window for the GUI instead of your browser
+# pywebview
